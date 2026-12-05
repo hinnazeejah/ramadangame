@@ -1,0 +1,9 @@
+<!doctype html><html><body style="margin:0;background:#eee"><canvas id=c width=1400 height=300></canvas>
+<script type=module>
+import {drawCat} from '../src/render/cat.js';
+import {drawPerson,POSES,LOOKS} from '../src/render/person.js';
+const c=document.getElementById('c'),g=c.getContext('2d');g.scale(4,4);
+const S=[{},{walk:1,phase:0},{walk:1,phase:1.5},{sit:1},{sit:1,flick:1},{curl:1},{stretch:1},{sniff:1},{sit:1,blink:1}];
+S.forEach((s,i)=>{const x=20+i*36;g.fillStyle='#999';g.fillRect(x-15,40,30,.5);drawCat(g,x,40,s,1,1)});
+for(const [i,n] of ['jalsa','sujood','tashahhud'].entries()){drawPerson(g,30+i*60,70,POSES[n],LOOKS.girl,1,{socks:1,bag:0})}
+</script></body></html>

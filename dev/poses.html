@@ -1,0 +1,13 @@
+<!doctype html><html><body style="margin:0;background:#eee"><canvas id=c width=1400 height=500></canvas>
+<script type=module>
+import {drawPerson,POSES,LOOKS,walkPose,lerpPose} from '../src/render/person.js';
+const c=document.getElementById('c'),g=c.getContext('2d');g.scale(2.5,2.5);
+const names=Object.keys(POSES);let i=0;
+for(const n of names){const x=30+(i%12)*45,y=80+Math.floor(i/12)*95;g.fillStyle='#999';g.fillRect(x-20,y,40,1);
+drawPerson(g,x,y,POSES[n],LOOKS.girl,1,{hold:n==='carry'?'groceries':null});g.font='5px sans-serif';g.fillStyle='#000';g.fillText(n,x-15,y+8);i++;}
+const x0=30+(i%12)*45; drawPerson(g,x0,175,lerpPose(POSES.qiyam,POSES.ruku,0.5),LOOKS.girl,1);i++;
+drawPerson(g,30+(i%12)*45,175,lerpPose(POSES.jalsa,POSES.sujood,0.5),LOOKS.girl,1);i++;
+drawPerson(g,400,175,POSES.ruku,{skin:'#c08a64',style:'man',thobe:'#e8e0d0',beard:'#aaa',kufi:'#fff'},1);
+drawPerson(g,460,175,POSES.sujood,{sil:'#556',style:'girl',hijab:'#000'},1);
+drawPerson(g,520,175,POSES.qiyam,{sil:'#556',style:'man'},1);
+</script></body></html>
